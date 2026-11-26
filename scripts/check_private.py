@@ -56,7 +56,8 @@ FORBIDDEN_PATHS = [
     ".storage/*", "*/.storage/*", "einkauf_daten/*", "*/einkauf_daten/*", "private/*", "screenshots/*",
 ]
 ALLOWED_TSV = {"custom_components/einkauf/categories/assignments.example.tsv"}
-ALLOWED_IMAGE_DIRS = ("custom_components/einkauf/brand/", "brand/")
+# docs/images/: README screenshots, generated from invented data by tools/screenshots/make_screenshots.js
+ALLOWED_IMAGE_DIRS = ("custom_components/einkauf/brand/", "brand/", "docs/images/")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".heic"}
 
 ALLOWED_EMAIL_DOMAINS = ("example.com", "example.org", "example.net", "users.noreply.github.com", "noreply@anthropic.com")
@@ -127,7 +128,7 @@ def check_path(path: str) -> list[Finding]:
     if p.endswith(".tsv") and p not in ALLOWED_TSV:
         out.append(Finding(p, 0, "forbidden file type (*.tsv, only the example is allowed)", ""))
     if Path(p).suffix.lower() in IMAGE_SUFFIXES and not p.startswith(ALLOWED_IMAGE_DIRS):
-        out.append(Finding(p, 0, "image outside brand/ (screenshots may show real data)", ""))
+        out.append(Finding(p, 0, "image outside brand/ and docs/images/ (screenshots may show real data)", ""))
     return out
 
 
