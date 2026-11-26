@@ -148,13 +148,15 @@ class AccountFlow(ConfigSubentryFlow, LoginSteps):
     async def async_step_country(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
         countries = PROVIDERS[self._provider].countries
         if user_input is not None:
-            self._country = user_input[CONF_COUNTRY]
+            self._country = user_input[CONF_COUNTRY].upper()
             return await self.async_step_login()
         default = self.hass.config.country if self.hass.config.country in countries else countries[0]
+        # translation keys must be lower case → "de" in the form, "DE" everywhere else
         return self.async_show_form(
             step_id="country",
-            data_schema=vol.Schema({vol.Required(CONF_COUNTRY, default=default): SelectSelector(SelectSelectorConfig(
-                options=list(countries), mode=SelectSelectorMode.DROPDOWN, translation_key="country"))}),
+            data_schema=vol.Schema({vol.Required(CONF_COUNTRY, default=default.lower()): SelectSelector(
+                SelectSelectorConfig(options=[c.lower() for c in countries], mode=SelectSelectorMode.DROPDOWN,
+                                     translation_key="country"))}),
             description_placeholders={"provider": PROVIDERS[self._provider].name},
         )
 

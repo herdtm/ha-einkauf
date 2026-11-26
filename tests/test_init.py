@@ -57,7 +57,7 @@ async def test_add_account_flow(hass: HomeAssistant):
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"provider": "lidl_plus", "person": "  Ben "})
     assert result["step_id"] == "country"
-    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {"country": "AT"})
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {"country": "at"})
     assert result["step_id"] == "login_lidl_plus"
     assert "accounts.lidl.com" in result["description_placeholders"]["url"]
     with patch("custom_components.einkauf.providers.lidl_plus.LidlPlus.finish_login",
