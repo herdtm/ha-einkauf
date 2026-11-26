@@ -18,7 +18,7 @@
  * Dialogs: ✕, tap outside, Esc; the page behind does not scroll. Never redraws while a finger is down.
  */
 (() => {
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const T = {
   de: {
     title: "Einkauf", notSetUp: "Integration Einkauf noch nicht eingerichtet", untilToday: "bis heute",

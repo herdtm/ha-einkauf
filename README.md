@@ -30,10 +30,15 @@ Home Assistant backups include `.storage` – keep them encrypted.
 
 ## Installation
 
-1. HACS → ⋮ → *Custom repositories* → `https://github.com/herdtm/ha-einkauf`, type *Integration*.
-2. Install **Einkauf**, restart Home Assistant.
-3. *Settings → Devices & services → Add integration → Einkauf* (creates the household).
-4. On the Einkauf entry: **Add account** → retailer → name of the person → (country) → log in.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=herdtm&repository=ha-einkauf&category=integration)
+
+1. Click the button above (or HACS → ⋮ → *Custom repositories* → `https://github.com/herdtm/ha-einkauf`,
+   type *Integration*), install **Einkauf** and restart Home Assistant.
+2. Add the integration – it creates the household:
+
+   [![Open your Home Assistant instance and start setting up Einkauf.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=einkauf)
+
+3. On the Einkauf entry: **Add account** → retailer → name of the person → (country) → log in.
 
 The card is served by the integration – no Lovelace resource needed. Add it with the card picker ("Einkauf")
 or in YAML:
@@ -140,8 +145,8 @@ and IDs into `.private-patterns` (git-ignored). Never commit real receipts, data
 **Einkauf** holt die digitalen Kassenbons aus Lidl Plus und der EDEKA-App, ordnet jeden Artikel einer von
 12 Warengruppen zu, aktiviert Lidl-Plus-Coupons und bringt eine eigene Dashboard-Karte mit (Monat, Ø, Jahr,
 Gruppen, Läden, Personen). Mehrere Personen mit je eigenem Konto sind möglich. Alle Daten bleiben in Home
-Assistant (`.storage/einkauf/`). Einrichtung: HACS → benutzerdefiniertes Repository → installieren → Neustart →
-Integration „Einkauf“ hinzufügen → *Konto hinzufügen*. Beim Login am Ende die Adresse mit `code=` kopieren und
+Assistant (`.storage/einkauf/`). Einrichtung: oben auf die Knöpfe „Open your Home Assistant instance“ tippen
+(Repository öffnen → installieren → Neustart, dann Integration hinzufügen) → *Konto hinzufügen*. Beim Login am Ende die Adresse mit `code=` kopieren und
 einfügen – am einfachsten mit dem Login-Helfer (siehe oben). Die Schnittstellen der Händler sind inoffiziell.
 
 ## License

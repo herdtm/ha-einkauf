@@ -160,7 +160,7 @@ class EinkaufCoordinator(DataUpdateCoordinator[dict]):
         await self.logos.async_refresh()
         lang = self.hass.config.language or "en"
         today = dt_util.now().date()
-        logos = self.logos.urls()
+        logos = await self.hass.async_add_executor_job(self.logos.urls)
 
         def run() -> dict:
             return analyse(self.store.receipts(accounts), accounts, self.store.assignments(), today, lang,

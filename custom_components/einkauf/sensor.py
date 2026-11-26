@@ -159,8 +159,7 @@ class _Account(_Base):
         self._attr_translation_key = f"account_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, sid)}, name=f"Einkauf {sub.data[CONF_PERSON]} {provider.name}",
-            entry_type=DeviceEntryType.SERVICE, manufacturer=provider.name, model=provider.chain,
-            via_device=(DOMAIN, c.config_entry.entry_id))
+            entry_type=DeviceEntryType.SERVICE, manufacturer=provider.name, model=provider.chain)
 
     @property
     def state_data(self) -> dict:
