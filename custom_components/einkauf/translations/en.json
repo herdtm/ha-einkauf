@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Einkauf",
+        "description": "Creates the household. Afterwards add one account per person and retailer: Settings → Devices & services → Einkauf → *Add account*."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Einkauf is already set up. Add accounts to it instead."
+    }
+  },
+  "config_subentries": {
+    "account": {
+      "initiate_flow": {
+        "user": "Add account"
+      },
+      "entry_type": "Account",
+      "step": {
+        "user": {
+          "title": "Add account",
+          "description": "Which retailer, and whose account? The name separates the people in the card (e.g. *Anna*).",
+          "data": {
+            "provider": "Retailer",
+            "person": "Name of the person"
+          }
+        },
+        "country": {
+          "title": "Country",
+          "description": "In which country is the {provider} account?",
+          "data": {
+            "country": "Country"
+          }
+        },
+        "login_lidl_plus": {
+          "title": "Log in to Lidl Plus",
+          "description": "**Step 1:** [Open the {provider} login page]({url}) – on a computer, not on a phone with the {provider} app (the app would catch the code).\n\n**Step 2:** Log in. At the end the browser tries to open the app and seems to do nothing – that is expected.\n\n**Step 3:** Copy the address that starts with `{redirect}?code=` and paste it below. Where to find it:\n- *Chrome/Edge:* before step 2 press F12 → tab *Network* → tick *Preserve log*. After the login type `code=` into the filter and copy the URL of the red line.\n- *Firefox:* the address is shown on the error page / in the address bar.\n- *Easiest:* the login helper (see README) opens the browser and prints the address for you.\n\nThe code works only once and only for a few minutes. If it fails, this page shows a fresh link.\n\nLidl asks for phone number or e-mail, password and a code sent by SMS.",
+          "data": {
+            "pasted": "Address or code"
+          },
+          "data_description": {
+            "pasted": "e.g. com.lidlplus.app://callback?code=…"
+          }
+        },
+        "login_edeka": {
+          "title": "Log in to EDEKA",
+          "description": "**Step 1:** [Open the {provider} login page]({url}) – on a computer, not on a phone with the {provider} app (the app would catch the code).\n\n**Step 2:** Log in. At the end the browser tries to open the app and seems to do nothing – that is expected.\n\n**Step 3:** Copy the address that starts with `{redirect}?code=` and paste it below. Where to find it:\n- *Chrome/Edge:* before step 2 press F12 → tab *Network* → tick *Preserve log*. After the login type `code=` into the filter and copy the URL of the red line.\n- *Firefox:* the address is shown on the error page / in the address bar.\n- *Easiest:* the login helper (see README) opens the browser and prints the address for you.\n\nThe code works only once and only for a few minutes. If it fails, this page shows a fresh link.\n\nEDEKA sends an e-mail with a link: do **not** click it – copy the link and open it in the **same browser window** (new tab). If EDEKA shows a code instead, enter it there. Please make sure no payment method is set up in the EDEKA app: these are the app's credentials.",
+          "data": {
+            "pasted": "Address or code"
+          },
+          "data_description": {
+            "pasted": "e.g. edeka://main/auth/redirect?…code=…"
+          }
+        }
+      },
+      "error": {
+        "login_empty": "Please paste the address or the code.",
+        "login_no_code": "No code found in what was pasted. Copy the address that contains code=.",
+        "login_refused": "The retailer did not accept the code (used twice or too old?). Please log in again with the new link.",
+        "login_device_refused": "EDEKA refused to register the app. Please try again later.",
+        "cannot_connect": "Logged in, but the first check failed. Please try again.",
+        "person_missing": "Please enter a name."
+      },
+      "abort": {
+        "already_configured": "This person already has an account with this retailer.",
+        "reconfigure_successful": "Logged in again."
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "DE": "Germany",
+        "AT": "Austria",
+        "CH": "Switzerland",
+        "BE": "Belgium",
+        "NL": "Netherlands",
+        "LU": "Luxembourg",
+        "FR": "France",
+        "ES": "Spain",
+        "PT": "Portugal",
+        "IT": "Italy",
+        "PL": "Poland",
+        "CZ": "Czechia",
+        "SK": "Slovakia",
+        "HU": "Hungary",
+        "SI": "Slovenia",
+        "HR": "Croatia",
+        "RO": "Romania",
+        "BG": "Bulgaria",
+        "RS": "Serbia",
+        "GR": "Greece",
+        "CY": "Cyprus",
+        "DK": "Denmark",
+        "SE": "Sweden",
+        "FI": "Finland",
+        "EE": "Estonia",
+        "LV": "Latvia",
+        "LT": "Lithuania",
+        "IE": "Ireland",
+        "GB": "United Kingdom",
+        "MT": "Malta"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "month": {
+        "name": "Month"
+      },
+      "year": {
+        "name": "Year"
+      },
+      "coupons": {
+        "name": "Coupons"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "waiting": "Waiting",
+          "error": "Error",
+          "login_required": "Login required"
+        }
+      },
+      "account_status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "waiting": "Waiting",
+          "error": "Error",
+          "login_required": "Login required"
+        }
+      },
+      "account_last_purchase": {
+        "name": "Last purchase"
+      },
+      "account_coupons": {
+        "name": "Coupons"
+      }
+    }
+  },
+  "issues": {
+    "login_required": {
+      "title": "{account}: please log in again",
+      "fix_flow": {
+        "step": {
+          "login": {
+            "title": "Log in again",
+            "description": "**Step 1:** [Open the {provider} login page]({url}) – on a computer, not on a phone with the {provider} app (the app would catch the code).\n\n**Step 2:** Log in. At the end the browser tries to open the app and seems to do nothing – that is expected.\n\n**Step 3:** Copy the address that starts with `{redirect}?code=` and paste it below. Where to find it:\n- *Chrome/Edge:* before step 2 press F12 → tab *Network* → tick *Preserve log*. After the login type `code=` into the filter and copy the URL of the red line.\n- *Firefox:* the address is shown on the error page / in the address bar.\n- *Easiest:* the login helper (see README) opens the browser and prints the address for you.\n\nThe code works only once and only for a few minutes. If it fails, this page shows a fresh link.",
+            "data": {
+              "pasted": "Address or code"
+            }
+          }
+        },
+        "error": {
+          "login_empty": "Please paste the address or the code.",
+          "login_no_code": "No code found in what was pasted. Copy the address that contains code=.",
+          "login_refused": "The retailer did not accept the code (used twice or too old?). Please log in again with the new link.",
+          "login_device_refused": "EDEKA refused to register the app. Please try again later.",
+          "cannot_connect": "Logged in, but the first check failed. Please try again."
+        },
+        "abort": {
+          "account_removed": "The account no longer exists."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Einkauf is not set up or not loaded."
+    },
+    "invalid_code": {
+      "message": "Unknown category code {code}."
+    }
+  },
+  "services": {
+    "aktualisieren": {
+      "name": "Fetch now",
+      "description": "Fetches new receipts of all accounts now, activates coupons and recomputes everything."
+    },
+    "details": {
+      "name": "Month details",
+      "description": "Returns groups, articles and receipts of a month and/or one person (used by the card). Changes nothing.",
+      "fields": {
+        "monat": {
+          "name": "Month",
+          "description": "Month as YYYY-MM. Empty = running month."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Only this person's accounts. Empty = household."
+        }
+      }
+    },
+    "zuordnen": {
+      "name": "Assign category",
+      "description": "Assigns an article to a category for this household (the card does this from the dialog *Not assigned yet*).",
+      "fields": {
+        "provider": {
+          "name": "Retailer",
+          "description": "Provider key, e.g. lidl_plus."
+        },
+        "key": {
+          "name": "Article key",
+          "description": "Article number, or the name if the receipt has no numbers."
+        },
+        "code": {
+          "name": "Category",
+          "description": "Category code, e.g. me.kaes (group.sub-group) or me (group only)."
+        },
+        "name": {
+          "name": "Article name",
+          "description": "For your overview only."
+        }
+      }
+    }
+  }
+}

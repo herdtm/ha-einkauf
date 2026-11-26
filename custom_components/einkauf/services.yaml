@@ -1,0 +1,35 @@
+aktualisieren:
+details:
+  fields:
+    monat:
+      example: "2026-08"
+      selector:
+        text:
+    person:
+      example: "Anna"
+      selector:
+        text:
+zuordnen:
+  fields:
+    provider:
+      required: true
+      example: lidl_plus
+      selector:
+        select:
+          options:
+            - lidl_plus
+            - edeka
+    key:
+      required: true
+      example: "4000000000017"
+      selector:
+        text:
+    code:
+      required: true
+      example: "me.kaes"
+      selector:
+        text:
+    name:
+      example: "Gouda"
+      selector:
+        text:

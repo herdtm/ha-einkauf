@@ -1,0 +1,10 @@
+#!/bin/sh
+# Last check before anything leaves this machine: all files + unpushed commit messages + full history scan.
+set -e
+python3 scripts/check_private.py --push
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --redact --no-banner
+else
+  echo "pre-push: gitleaks not installed – refusing to push without a secret scan" >&2
+  exit 1
+fi

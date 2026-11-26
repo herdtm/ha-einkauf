@@ -1,0 +1,6 @@
+# Einkauf – category assignments of a household (example with invented articles)
+# retailer	key (article number, or the name if the receipt has none)	code	name (for your overview)
+Lidl	9000101	me.pfl	Haferdrink Barista
+Lidl	9000103	og.obst	Bananen
+Edeka	NUDELN SPIRELLI	vr.nud	NUDELN SPIRELLI
+Edeka	TOMATEN RISPEN	og.gem	TOMATEN RISPEN

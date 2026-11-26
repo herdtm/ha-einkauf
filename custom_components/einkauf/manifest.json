@@ -1,0 +1,15 @@
+{
+  "domain": "einkauf",
+  "name": "Einkauf",
+  "after_dependencies": ["lovelace"],
+  "codeowners": ["@herdtm"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "repairs"],
+  "documentation": "https://github.com/herdtm/ha-einkauf",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/herdtm/ha-einkauf/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}

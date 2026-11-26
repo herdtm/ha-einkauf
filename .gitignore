@@ -1,0 +1,36 @@
+# --- Private data: never commit (see scripts/check_private.py) ---
+*.db
+*.db-*
+*.sqlite*
+.storage/
+einkauf_daten/
+bons_*.json
+stand.json
+*.tsv
+!custom_components/einkauf/categories/assignments.example.tsv
+*.png
+*.jpg
+*.jpeg
+*.webp
+!custom_components/einkauf/brand/*.png
+!brand/*.png
+.env
+.env.*
+*.token
+*token*.json
+*.har
+.private-patterns
+private/
+screenshots/
+
+# --- Tooling ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.coverage
+htmlcov/
+node_modules/
+.DS_Store

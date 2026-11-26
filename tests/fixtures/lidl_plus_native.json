@@ -1,0 +1,47 @@
+{
+ "list": {
+  "id": "T-0002",
+  "date": "2022-05-02T18:00:00+00:00",
+  "totalAmount": 3.53
+ },
+ "detail": {
+  "id": "T-0002",
+  "ticketType": "NATIVE",
+  "date": "2022-05-02T18:00:00",
+  "store": {
+   "id": "S-42",
+   "name": "Lidl Musterstadt"
+  },
+  "itemsLine": [
+   {
+    "codeInput": "4000000000017",
+    "name": "Apfelschorle",
+    "quantity": "2",
+    "isWeight": false,
+    "currentUnitPrice": "0,99",
+    "originalAmount": "1,98",
+    "taxGroupName": "A",
+    "discounts": [
+     {
+      "amount": "0,20"
+     }
+    ],
+    "deposit": {
+     "description": "Pfand",
+     "quantity": 2,
+     "unitPrice": "0,25",
+     "amount": "0,50"
+    }
+   },
+   {
+    "codeInput": "4000000000024",
+    "name": "Vollkornbrot",
+    "quantity": "1",
+    "isWeight": false,
+    "currentUnitPrice": "1,25",
+    "originalAmount": "1,25",
+    "taxGroupName": "A"
+   }
+  ]
+ }
+}

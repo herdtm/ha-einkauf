@@ -1,0 +1,219 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Einkauf",
+        "description": "Legt den Haushalt an. Danach je Person und Händler ein Konto hinzufügen: Einstellungen → Geräte & Dienste → Einkauf → *Konto hinzufügen*."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Einkauf ist schon eingerichtet. Dort Konten hinzufügen."
+    }
+  },
+  "config_subentries": {
+    "account": {
+      "initiate_flow": {
+        "user": "Konto hinzufügen"
+      },
+      "entry_type": "Konto",
+      "step": {
+        "user": {
+          "title": "Konto hinzufügen",
+          "description": "Welcher Händler, und wessen Konto? Der Name trennt die Personen in der Karte (z. B. *Anna*).",
+          "data": {
+            "provider": "Händler",
+            "person": "Name der Person"
+          }
+        },
+        "country": {
+          "title": "Land",
+          "description": "In welchem Land ist das {provider}-Konto?",
+          "data": {
+            "country": "Land"
+          }
+        },
+        "login_lidl_plus": {
+          "title": "Bei Lidl Plus anmelden",
+          "description": "**Schritt 1:** [Anmeldeseite von {provider} öffnen]({url}) – am Computer, nicht auf einem Handy mit der {provider}-App (die App würde den Code abfangen).\n\n**Schritt 2:** Anmelden. Am Ende will der Browser die App öffnen und scheint nichts zu tun – das ist richtig.\n\n**Schritt 3:** Die Adresse, die mit `{redirect}?code=` beginnt, kopieren und unten einfügen. So findest du sie:\n- *Chrome/Edge:* vor Schritt 2 F12 drücken → Reiter *Netzwerk* → *Log beibehalten* anhaken. Nach der Anmeldung `code=` ins Filterfeld tippen und die Adresse der roten Zeile kopieren.\n- *Firefox:* Die Adresse steht auf der Fehlerseite bzw. in der Adresszeile.\n- *Am einfachsten:* Der Login-Helfer (siehe README) öffnet den Browser und gibt die Adresse für dich aus.\n\nDer Code gilt nur einmal und nur wenige Minuten. Klappt es nicht, zeigt diese Seite einen neuen Link.\n\nLidl fragt Handynummer oder E-Mail, Passwort und einen Code per SMS ab.",
+          "data": {
+            "pasted": "Adresse oder Code"
+          },
+          "data_description": {
+            "pasted": "z. B. com.lidlplus.app://callback?code=…"
+          }
+        },
+        "login_edeka": {
+          "title": "Bei EDEKA anmelden",
+          "description": "**Schritt 1:** [Anmeldeseite von {provider} öffnen]({url}) – am Computer, nicht auf einem Handy mit der {provider}-App (die App würde den Code abfangen).\n\n**Schritt 2:** Anmelden. Am Ende will der Browser die App öffnen und scheint nichts zu tun – das ist richtig.\n\n**Schritt 3:** Die Adresse, die mit `{redirect}?code=` beginnt, kopieren und unten einfügen. So findest du sie:\n- *Chrome/Edge:* vor Schritt 2 F12 drücken → Reiter *Netzwerk* → *Log beibehalten* anhaken. Nach der Anmeldung `code=` ins Filterfeld tippen und die Adresse der roten Zeile kopieren.\n- *Firefox:* Die Adresse steht auf der Fehlerseite bzw. in der Adresszeile.\n- *Am einfachsten:* Der Login-Helfer (siehe README) öffnet den Browser und gibt die Adresse für dich aus.\n\nDer Code gilt nur einmal und nur wenige Minuten. Klappt es nicht, zeigt diese Seite einen neuen Link.\n\nEDEKA schickt eine E-Mail mit einem Link: **nicht** anklicken – Link kopieren und im **selben Browserfenster** (neuer Tab) öffnen. Zeigt EDEKA stattdessen einen Code, dort eingeben. Bitte in der EDEKA-App kein Bezahlen eingerichtet haben: Es sind die Zugangsdaten der App.",
+          "data": {
+            "pasted": "Adresse oder Code"
+          },
+          "data_description": {
+            "pasted": "z. B. edeka://main/auth/redirect?…code=…"
+          }
+        }
+      },
+      "error": {
+        "login_empty": "Bitte Adresse oder Code einfügen.",
+        "login_no_code": "Im Eingefügten steht kein Code. Bitte die Adresse mit code= kopieren.",
+        "login_refused": "Der Händler hat den Code nicht angenommen (doppelt benutzt oder zu alt?). Bitte mit dem neuen Link noch einmal anmelden.",
+        "login_device_refused": "EDEKA hat die Anmeldung der App abgelehnt. Bitte später noch einmal versuchen.",
+        "cannot_connect": "Angemeldet, aber die erste Prüfung ist fehlgeschlagen. Bitte noch einmal versuchen.",
+        "person_missing": "Bitte einen Namen eingeben."
+      },
+      "abort": {
+        "already_configured": "Diese Person hat bei diesem Händler schon ein Konto.",
+        "reconfigure_successful": "Neu angemeldet."
+      }
+    }
+  },
+  "selector": {
+    "country": {
+      "options": {
+        "DE": "Deutschland",
+        "AT": "Österreich",
+        "CH": "Schweiz",
+        "BE": "Belgien",
+        "NL": "Niederlande",
+        "LU": "Luxemburg",
+        "FR": "Frankreich",
+        "ES": "Spanien",
+        "PT": "Portugal",
+        "IT": "Italien",
+        "PL": "Polen",
+        "CZ": "Tschechien",
+        "SK": "Slowakei",
+        "HU": "Ungarn",
+        "SI": "Slowenien",
+        "HR": "Kroatien",
+        "RO": "Rumänien",
+        "BG": "Bulgarien",
+        "RS": "Serbien",
+        "GR": "Griechenland",
+        "CY": "Zypern",
+        "DK": "Dänemark",
+        "SE": "Schweden",
+        "FI": "Finnland",
+        "EE": "Estland",
+        "LV": "Lettland",
+        "LT": "Litauen",
+        "IE": "Irland",
+        "GB": "Vereinigtes Königreich",
+        "MT": "Malta"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "month": {
+        "name": "Monat"
+      },
+      "year": {
+        "name": "Jahr"
+      },
+      "coupons": {
+        "name": "Coupons"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "waiting": "Wartet",
+          "error": "Fehler",
+          "login_required": "Anmeldung nötig"
+        }
+      },
+      "account_status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "waiting": "Wartet",
+          "error": "Fehler",
+          "login_required": "Anmeldung nötig"
+        }
+      },
+      "account_last_purchase": {
+        "name": "Letzter Einkauf"
+      },
+      "account_coupons": {
+        "name": "Coupons"
+      }
+    }
+  },
+  "issues": {
+    "login_required": {
+      "title": "{account}: bitte neu anmelden",
+      "fix_flow": {
+        "step": {
+          "login": {
+            "title": "Neu anmelden",
+            "description": "**Schritt 1:** [Anmeldeseite von {provider} öffnen]({url}) – am Computer, nicht auf einem Handy mit der {provider}-App (die App würde den Code abfangen).\n\n**Schritt 2:** Anmelden. Am Ende will der Browser die App öffnen und scheint nichts zu tun – das ist richtig.\n\n**Schritt 3:** Die Adresse, die mit `{redirect}?code=` beginnt, kopieren und unten einfügen. So findest du sie:\n- *Chrome/Edge:* vor Schritt 2 F12 drücken → Reiter *Netzwerk* → *Log beibehalten* anhaken. Nach der Anmeldung `code=` ins Filterfeld tippen und die Adresse der roten Zeile kopieren.\n- *Firefox:* Die Adresse steht auf der Fehlerseite bzw. in der Adresszeile.\n- *Am einfachsten:* Der Login-Helfer (siehe README) öffnet den Browser und gibt die Adresse für dich aus.\n\nDer Code gilt nur einmal und nur wenige Minuten. Klappt es nicht, zeigt diese Seite einen neuen Link.",
+            "data": {
+              "pasted": "Adresse oder Code"
+            }
+          }
+        },
+        "error": {
+          "login_empty": "Bitte Adresse oder Code einfügen.",
+          "login_no_code": "Im Eingefügten steht kein Code. Bitte die Adresse mit code= kopieren.",
+          "login_refused": "Der Händler hat den Code nicht angenommen (doppelt benutzt oder zu alt?). Bitte mit dem neuen Link noch einmal anmelden.",
+          "login_device_refused": "EDEKA hat die Anmeldung der App abgelehnt. Bitte später noch einmal versuchen.",
+          "cannot_connect": "Angemeldet, aber die erste Prüfung ist fehlgeschlagen. Bitte noch einmal versuchen."
+        },
+        "abort": {
+          "account_removed": "Das Konto gibt es nicht mehr."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Einkauf ist nicht eingerichtet oder nicht geladen."
+    },
+    "invalid_code": {
+      "message": "Unbekannter Kategorie-Code {code}."
+    }
+  },
+  "services": {
+    "aktualisieren": {
+      "name": "Jetzt abholen",
+      "description": "Holt sofort neue Bons aller Konten, aktiviert Coupons und rechnet alles neu."
+    },
+    "details": {
+      "name": "Monat auswerten",
+      "description": "Liefert Gruppen, Artikel und Bons eines Monats und/oder einer Person (für die Karte). Ändert nichts.",
+      "fields": {
+        "monat": {
+          "name": "Monat",
+          "description": "Monat als JJJJ-MM. Leer = laufender Monat."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Nur die Konten dieser Person. Leer = Haushalt."
+        }
+      }
+    },
+    "zuordnen": {
+      "name": "Kategorie zuordnen",
+      "description": "Ordnet einen Artikel für diesen Haushalt einer Kategorie zu (die Karte macht das im Dialog *Noch nicht zugeordnet*).",
+      "fields": {
+        "provider": {
+          "name": "Händler",
+          "description": "Schlüssel des Händlers, z. B. lidl_plus."
+        },
+        "key": {
+          "name": "Artikelschlüssel",
+          "description": "Artikelnummer, oder der Name, wenn der Bon keine Nummern hat."
+        },
+        "code": {
+          "name": "Kategorie",
+          "description": "Kategorie-Code, z. B. me.kaes (Gruppe.Untergruppe) oder me (nur Gruppe)."
+        },
+        "name": {
+          "name": "Artikelname",
+          "description": "Nur zur Übersicht."
+        }
+      }
+    }
+  }
+}
